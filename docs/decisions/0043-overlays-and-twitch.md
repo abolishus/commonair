@@ -5,8 +5,9 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # ADR 0043: Overlays and Twitch
 
-- Status: proposed 2026-12-12 (recommended answers for the maintainer; the readings of Twitch's
-  terms are recorded for post-launch review, as there is no counsel)
+- Status: accepted (2026-12-17; the maintainer accepted the recommended answers, see
+  [Decisions at acceptance](#decisions-at-acceptance-2026-12-17); the readings of Twitch's terms
+  are recorded for post-launch review, as there is no counsel)
 - Date: 2026-12-12 (code checked at `38933451`)
 
 ## Context
@@ -251,6 +252,21 @@ Recommended answer first.
 5. **Merged on-stream Twitch activity**: not offered (decision 7); or an opt-in behind the §11
    notice.
 6. **The §11 notice** (decision 8): yes; or no notice.
+
+## Decisions at acceptance (2026-12-17)
+
+The maintainer accepted the recommended answers:
+
+1. **First units:** decisions 2, 3, 4, 5 and 8. Decision 7's streamer-only view is not built
+   now; it would need its own acceptance and the Developer Agreement review below.
+2. **Overlay auth:** read-only personal tokens for your own account (decision 3). The overlay
+   token keeps its ADR 0021 scope.
+3. **IRC over WebSocket:** published on its own hostname, `IRC_WS_PUBLIC_HOST` (decision 4).
+   Every operator gains one DNS name and certificate; selfhost.sh skips the site when the variable
+   is unset.
+4. **StreamElements widget runtime:** deferred (decision 6).
+5. **Merged on-stream Twitch activity:** not offered while §11 stands (decision 7).
+6. **The §11 notice:** yes (decision 8). It informs and blocks nothing.
 
 ## Recorded for post-launch review
 

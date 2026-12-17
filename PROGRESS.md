@@ -22,6 +22,17 @@ Updated by the orchestrator after every integration step. Phases and units: [PLA
 
 ## In flight
 
+**Overlays and Twitch (2026-12-17, accepted, not started).** [ADR 0043](docs/decisions/0043-overlays-and-twitch.md)
+lets overlays written for Twitch run on CommonAir by changing base URLs and the token. The first
+units are a Twitch-compatible read subset at `/api/helix/*` (decision 2), read-only personal
+tokens (decision 3), IRC over WebSocket on `IRC_WS_PUBLIC_HOST` (decision 4), an overlays porting
+page (decision 5) and the §11 simulcast notice (decision 8), behind a contract step (`helix.ts`,
+read scopes for polls and predictions, the new env var). Not built: the StreamElements widget
+runtime and any Twitch activity in overlays. No briefs yet. Post-launch review (no counsel): the
+reading of Twitch Terms §11 for CommonAir activity on a Twitch simulcast; nominative use of
+"Twitch" and "Helix" in paths and docs; Twitch's Developer Agreement data terms and emulating
+StreamElements' widget API, if either deferred decision is taken up.
+
 **Launch scale (2026-11-11, drafted, not accepted).** The maintainer expects more than 1,000 live
 streams at once at peak at launch. [ADR 0041](docs/decisions/0041-launch-scale.md) (proposed) launches
 our instance with stages 1–3 together, on app, media and moderation pools, with autoscaling, placement,
